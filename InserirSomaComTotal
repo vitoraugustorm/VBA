@@ -1,0 +1,15 @@
+Sub InserirSomaComTotal()
+    Dim ultimaLinha As Long
+    Dim ws As Worksheet
+    
+    Set ws = ThisWorkbook.Sheets("Custo OLX")
+    
+    ultimaLinha = ws.Cells(ws.Rows.Count, "C").End(xlUp).Row
+    
+    ws.Cells(ultimaLinha + 2, 2).Value = "Total:"
+    ws.Cells(ultimaLinha + 2, 2).NumberFormat = "@"
+
+    ws.Cells(ultimaLinha + 2, 3).Formula = "=SUM(C1:C" & ultimaLinha & ")"
+    
+End Sub
+    
